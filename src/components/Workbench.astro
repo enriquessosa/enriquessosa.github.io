@@ -1,0 +1,41 @@
+<svg viewBox="0 0 500 350" fill="none" stroke="#272722" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+  <defs>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".85" fill="#82705b" stroke="none"/></pattern>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 5 0" stroke-width=".85"/></pattern>
+  </defs>
+  <rect x="8" y="10" width="480" height="330" fill="url(#dots)" stroke="none" opacity=".48"/>
+  <g class="equipment">
+    <circle cx="264" cy="157" r="143" fill="#f88952" stroke="none"/>
+    <path d="M103 222 291 316 423 250 235 156Z" fill="url(#hatch)" stroke="none"/>
+    <path d="M82 203 270 297 402 231V240L270 306 82 212Z" fill="#bebbad"/>
+    <path d="M270 297v9"/>
+    <!-- Project the entire deck from the screen hinge, centered at x=94. -->
+    <g transform="matrix(1 .5 -1 .5 214 137)">
+      <rect width="188" height="132" fill="#f8f4e8"/>
+      <rect x="11" y="9" width="166" height="73" rx="4" fill="#bbb8ac"/>
+      {Array.from({length:5}, (_,i) => Array.from({length:12}, (_,j) =>
+        <rect x={17+j*13} y={14+i*13} width="11" height="11" rx="1" fill="#30322d" stroke-width="1"/>))}
+      <rect x="56" y="66" width="76" height="11" rx="1" fill="#f8f4e8"/>
+      <rect x="60" y="88" width="68" height="37" rx="4" fill="#e5e1d6" stroke-width="1.3"/>
+    </g>
+    <g transform="matrix(1 .5 .16 1 193 4)">
+      <rect x="5" y="-5" width="188" height="133" rx="6" fill="#aaa99c"/>
+      <rect width="188" height="133" rx="6" fill="#eeeade"/>
+      <rect x="8" y="8" width="172" height="115" rx="3" fill="#252824"/>
+      <g stroke="#fbf4e4" stroke-width="3">
+        <path d="M18 25h44m6 0h12M18 36h19m5 0h62M18 47h75M18 58h50M18 69h34m6 0h30M18 89l5 4-5 4m9 0h9"/>
+        <path stroke="#ff8951" d="M18 25h25m-25 22h16M18 69h26M119 58h12l5-21 8 44 6-23h19"/>
+      </g>
+    </g>
+    <path d="M345 264q23 10 4 21l-30 15q-21 12 2 24 22 11 44 0l55-27" stroke-width="5"/>
+    <g transform="translate(335 253)">
+      <path d="M0 0l67-34 89 44v25L89 70 0 25Z" fill="#bab7a9"/>
+      <path d="M0 0l67-34 89 44-67 35Z" fill="#fbf6e9"/>
+      <path d="M0 0l89 45v25L0 25Z" fill="#333630"/>
+      {Array.from({length:10}, (_,i)=><path d={`M${98+i*5} ${46-i*2.6}v12`}/>)}
+      {Array.from({length:4}, (_,i)=><circle cx={12+i*10} cy={18+i*5} r="2.5" fill="#ff8951" stroke="none"/>)}
+      <path d="M64-17v-73m74 104v-72" stroke-width="7" stroke-linecap="round"/>
+    </g>
+  </g>
+  <path d="M52 122v-11m-6 6h12M447 57v-11m-6 6h12M108 289v-11m-6 6h12"/>
+</svg>

@@ -1,0 +1,25 @@
+<figure>
+  <div class="tree">
+    <strong>ThinkBook · Proxmox VE</strong>
+    <ul>
+      <li><small>Virtual machine</small><b>Debian 13</b>Docker Compose<br/>Forgejo · n8n · Immich<hr/>systemd<br/>Ollama · Hermes</li>
+      <li><small>Virtual machine</small><b>Home Assistant OS</b>ESPHome integration<hr/>Echo Show 5<br/>with EchoLocal</li>
+      <li><small>Linux container</small><b>Debian 13</b>Uptime Kuma<hr/>Connectivity checks<br/>Discord alerts</li>
+    </ul>
+  </div>
+  <figcaption>One physical host, two virtual machines and one unprivileged container. The Echo Show connects from outside the host.</figcaption>
+</figure>
+<style>
+  .tree { text-align:center; font-size:.9rem; }
+  strong { display:block; background:var(--ink); color:var(--paper); padding:1rem; }
+  ul { list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:.75rem; padding:0; margin:0; }
+  li { position:relative; border:1px solid var(--rule); padding:1rem .35rem; margin-top:1.6rem; }
+  li::before { content:''; position:absolute; height:1.6rem; bottom:100%; left:50%; border-left:2px solid var(--accent); }
+  b { display:block; margin:.4rem auto; font-size:1rem; }
+  hr { width:2rem; border:0; border-top:1px solid var(--rule); }
+  @media(max-width:650px){
+    ul { display:block; margin-left:1rem; border-left:2px solid var(--accent); padding:1rem 0 0 1rem; }
+    li { margin:0 0 .8rem; }
+    li::before { height:0; width:1rem; bottom:50%; left:-1rem; border-top:2px solid var(--accent); }
+  }
+</style>

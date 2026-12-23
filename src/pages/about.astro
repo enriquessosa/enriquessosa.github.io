@@ -2,12 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site';
 ---
-<BaseLayout title="About — Carlos Jimenez" description="About Carlos Jimenez: an interest in programming, Linux, and understanding computer systems through building software.">
-  <h1>About</h1>
-  <div class="prose">
-    <p>I'm Carlos Jimenez. I enjoy programming and understanding how computer systems work. Building tools gives me a practical way to experiment, ask questions, and learn.</p>
-    <p>My current projects explore Linux and systems-oriented development, mostly using Rust. I've been building tools for inspecting services, exploring repository structure, and comparing system observations.</p>
-    <p>I'm looking for my first professional opportunity. I'm open to different roles and technical areas, and I want to keep learning through useful work and collaboration.</p>
-    <p>You can explore my <a href="/projects/">projects</a> or read the source on <a href={site.github}>GitHub</a>.</p>
-  </div>
+<BaseLayout title="About — Carlos Jimenez" description="Why I build Linux tools, run a home lab and document the experiments along the way.">
+  <article>
+    <h1>About me</h1>
+    <p class="lead">I’m Carlos Jimenez. I learn by picking something I’d enjoy using and figuring out how to make it work.</p>
+    <p>Lately that’s meant turning a spare laptop into a <a href="/projects/homelab/">Proxmox server</a>. Moving my photos onto it gave me a reason to learn about virtual disks, container networking and what to do when a processing queue gets stuck.</p>
+    <p>I also like building small tools that answer questions I keep asking. What’s running on this machine? How do these Rust modules fit together? What changed since yesterday? Those questions led to <a href="/projects/pulse/">Pulse</a>, <a href="/projects/atlas/">Atlas</a> and <a href="/projects/drift/">Drift</a>.</p>
+    <p>I keep notes and draw diagrams as I go. They’re especially useful a few weeks later, when I’ve forgotten why I made a particular choice.</p>
+    <a class="button" href={site.github} target="_blank" rel="noopener noreferrer">My GitHub profile ↗</a>
+  </article>
 </BaseLayout>

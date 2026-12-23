@@ -1,6 +1,6 @@
 # Carlos Jimenez — Portfolio
 
-A minimal static portfolio built with Astro and plain CSS. It introduces my work and presents projects focused on software development, Linux, and systems-oriented tools. The site ships no client-side JavaScript, analytics, or UI framework.
+A static Astro portfolio covering my Proxmox homelab, NixOS workstation, Rust tools and smaller experiments. It uses plain CSS and inline SVG, with no browser JavaScript or analytics.
 
 ## Run locally
 
@@ -25,7 +25,10 @@ npm run preview # preview the production build locally
 ## Update content
 
 - `src/data/site.ts` contains the name, GitHub profile, and homepage introduction.
-- `src/data/projects.ts` contains project descriptions, technologies, details, and order. Each entry generates a project page and appears in the project lists and sitemap.
+- `src/data/lab.ts` holds the homelab overview and related case studies. Keep the overview first.
+- `src/data/projects.ts` adds the workstation and Rust tools. Each project generates a detail page and a sitemap entry. The homepage features the lab overview, workstation and Rust tools.
+- `src/components/Architecture.astro` diagrams the lab. `src/components/Desktop.astro` displays the redacted `public/niri-desktop.webp`. Remove identifying details and metadata before adding a replacement screenshot. Keep private hostnames, addresses, account names and raw logs out of the site.
+- `src/pages/projects/index.astro` groups projects and contains short archive notes. Update the expected project list in `scripts/check-build.mjs` when changing the featured set or required routes.
 - `src/pages/` contains the home, About, and Projects page structure.
 - `src/styles/global.css` contains the site's styles.
 

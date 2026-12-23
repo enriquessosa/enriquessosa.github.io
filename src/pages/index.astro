@@ -1,18 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectList from '../components/ProjectList.astro';
+import Workbench from '../components/Workbench.astro';
 import { site } from '../data/site';
+import { tools, workstation } from '../data/projects';
+import { lab } from '../data/lab';
 ---
-<BaseLayout title="Carlos Jimenez — Software & systems" description={site.introduction}>
-  <section class="intro" aria-labelledby="intro-title">
-    <h1 id="intro-title">{site.name}</h1>
-    <p>{site.introduction}</p>
-    <p>I'm looking for my first professional opportunity and open to learning where I can contribute.</p>
-    <a href={site.github}>Find me on GitHub<span aria-hidden="true"> ↗</span></a>
+<BaseLayout title={`${site.name} — Software, hardware and a home lab`} description={site.introduction}>
+  <section class="hero">
+    <div>
+      <h1>{site.name}<span>.</span></h1>
+      <p class="lead">{site.introduction}</p>
+      <a class="button" href="/projects/homelab/">Explore my homelab →</a>
+    </div>
+    <Workbench />
   </section>
-  <section aria-labelledby="selected-projects">
-    <h2 id="selected-projects">Selected projects</h2>
-    <ProjectList />
-    <a class="all-projects" href="/projects/">All projects<span aria-hidden="true"> →</span></a>
+  <section>
+    <div class="heading"><h2>Selected projects</h2><a href="/projects/">All projects →</a></div>
+    <ProjectList items={[lab[0], workstation, ...tools]} />
   </section>
 </BaseLayout>

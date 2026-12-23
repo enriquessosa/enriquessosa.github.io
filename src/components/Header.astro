@@ -7,6 +7,7 @@ const links = [
 ];
 ---
 <header class="site-header">
+  <a class="brand" href="/" aria-label="Carlos Jimenez home">CJ</a>
   <nav aria-label="Main navigation">
     {links.map(({ href, label }) => (
       <a href={href} aria-current={path === href ? 'page' : href === '/projects/' && path.startsWith(href) ? 'location' : undefined}>{label}</a>

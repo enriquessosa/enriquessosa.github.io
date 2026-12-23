@@ -1,12 +1,24 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectList from '../../components/ProjectList.astro';
+import { tools, workstation } from '../../data/projects';
+import { lab } from '../../data/lab';
 ---
-<BaseLayout title="Projects — Carlos Jimenez" description="Pulse, Atlas, and Drift: software tools exploring Linux services, Rust repository structure, and local system observations.">
+<BaseLayout title="Projects — Carlos Jimenez" description="Explore my Proxmox homelab, NixOS workstation and three Rust tools, with notes on smaller experiments.">
   <h1>Projects</h1>
-  <p class="page-introduction">Tools I've built to explore software and computer systems. Each project includes a closer look at what it does and a link to the source.</p>
-  <section aria-labelledby="current-projects">
-    <h2 id="current-projects" class="visually-hidden">Current projects</h2>
-    <ProjectList showTechnologies />
+  <div class="jump"><a href="#lab">Homelab ↓</a><a href="#desktop">Workstation ↓</a><a href="#rust">Rust tools ↓</a><a href="#archive">Archive ↓</a></div>
+  <section id="lab"><h2>Homelab</h2><ProjectList items={lab} /></section>
+  <section id="desktop"><h2>Workstation</h2><ProjectList items={[workstation]} /></section>
+  <section id="rust"><h2>Rust tools</h2><ProjectList items={tools} /></section>
+  <section id="archive">
+    <h2>Archive</h2>
+    <div class="notes">
+      <h3>Hardware experiments</h3>
+      <p>I’ve tried reviving old smartwatches and an iPad mini. Most of that work stopped at troubleshooting. The <a href="/projects/echolocal/">Echo Show</a> is the one I got working in my lab.</p>
+      <h3>Security practice</h3>
+      <p>I took part in TryHackMe’s Advent of Cyber 2026. In my own lab I’ve practiced hardening Linux logins, limiting remote access to a private network and <a href="/projects/reliability/">testing service recovery</a>.</p>
+      <h3>Visual experiments</h3>
+      <p>I experiment with wallpapers, desktop themes and web layouts. Drawing the <a href="/projects/homelab/">lab architecture</a> helped me show which services share a machine and which can restart independently.</p>
+    </div>
   </section>
 </BaseLayout>
