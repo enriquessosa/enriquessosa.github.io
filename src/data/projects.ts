@@ -3,6 +3,7 @@ import { lab, type Project } from './lab';
 export const workstation: Project = {
   slug: 'nixos',
   name: 'My NixOS workstation',
+  shortTitle: 'NixOS desktop',
   status: 'Ongoing',
   description: 'A keyboard-first Niri desktop built around a 3440 × 1440 ultrawide display.',
   technologies: ['NixOS', 'Home Manager', 'Niri', 'Noctalia'],

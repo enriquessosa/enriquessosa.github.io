@@ -1,0 +1,221 @@
+<div class="machine">
+  <input type="checkbox" aria-label="Show the ThinkBook as a home server" />
+  <div class="scene" aria-hidden="true">
+    <div class="floor">
+      <div class="server">
+        <div class="cabinet"><div></div><div></div></div>
+        <svg class="wiring" viewBox="0 0 88 48" fill="none" stroke-linecap="round">
+          <defs>
+            <path id="ethernet" d="M37 24 C42 24 38 38 45 38 S47 31 45 29 Q43.3 27 43.3 21"/>
+            <path id="uplink" d="M58.2 21 C58.2 32 67 32 67 26 S63 20 63 13 Q63 4 74 6 L75 10"/>
+          </defs>
+          <g stroke="#382723" stroke-width="1.4" opacity=".38" transform="translate(.4 1)">
+            <use href="#ethernet"/><use href="#uplink"/>
+          </g>
+          <path d="M18 14 C19 1 24 3 39 4 Q51 5 51 12 M79 39 C90 33 86 18 80 15" stroke="#443738" stroke-width=".85"/>
+          <use href="#ethernet" stroke="#232a38" stroke-width="1.25"/>
+          <use href="#uplink" stroke="#e1d8c8" stroke-width="1.1"/>
+        </svg>
+        <div class="router">
+          <div class="front"></div><div class="side"></div>
+          <div class="antenna"></div><div class="antenna"></div>
+        </div>
+        <div class="switch">
+          <div class="side"></div>
+          <div class="front">{Array.from({length:5},()=> <i></i>)}</div>
+        </div>
+        <div class="echo"><b>17:11</b></div>
+      </div>
+      <div class="laptop">
+        <div class="hinge"></div>
+        <div class="deck">
+          <div class="keys">{Array.from({length:5},()=><div>{Array.from({length:14},()=> <i></i>)}</div>)}</div>
+          <div class="pad"></div>
+        </div>
+        <div class="lid">
+          <div class="cover"><b>ThinkBook</b><span>Lenovo</span></div>
+          <div class="screen">
+            <svg viewBox="0 0 320 180">
+              <defs>
+                <linearGradient id="dusk" x2="0" y2="1">
+                  <stop stop-color="#56527e"/><stop offset=".66" stop-color="#fa8862"/><stop offset="1" stop-color="#ffe2ad"/>
+                </linearGradient>
+              </defs>
+              <rect width="320" height="180" fill="url(#dusk)"/>
+              <circle cx="80" cy="88" r="35" fill="#ffebb0"/>
+              <path d="M0 125 38 93 85 128 134 83 211 135 261 88 320 126V180H0Z" fill="#935776"/>
+              <path d="M0 124Q70 165 150 118T320 106V180H0Z" fill="#433f69"/>
+              <path d="M0 167Q80 116 167 147T320 123V180H0Z" fill="#1a2442"/>
+            </svg>
+            <div class="editor">
+              <div class="source">
+                <span>main.rs</span>
+                <code><em>fn</em> main() &#123;<br/>  app::run();<br/>&#125;</code>
+              </div>
+              <strong>❯ cargo run</strong>
+              <svg viewBox="0 0 160 74">
+                <path d="M2 40H35L46 24 58 40H78L90 6 105 68 118 29 127 40H158" fill="none" stroke="#88dfb9" stroke-width="4" stroke-linejoin="round"/>
+              </svg>
+              <span>pulse_</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+  .machine { position: relative; container-type: inline-size; aspect-ratio: 100/92; isolation: isolate; overflow: clip; overflow-clip-margin: 8px; }
+  .machine::before { content: ''; position: absolute; inset: 5em 13% auto; height: 74%; font-size: 1cqw; background: #f58a55; border-radius: 50%; }
+  input { background: transparent; border: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; cursor: pointer; z-index: 1; }
+  .scene { font-size: 1cqw; position: absolute; inset: 0 0 auto; height: 80em; perspective: 250em; pointer-events: none; }
+  .scene div { position: absolute; }
+  .floor, .laptop, .lid, .server, .router, .switch { transform-style: preserve-3d; }
+  /* One em is one hundredth of the stage width. The hinge follows the back edge of the deck. */
+  .floor { inset: 0; }
+  .laptop { width: 66em; height: 41em; transform-origin: center; }
+  .deck, .lid, .cover, .screen { inset: 0; border-radius: 1.6em; }
+  .hinge { top: -2em; left: 6%; width: 88%; height: 4em; background: #292c39; transform: translateZ(.3em); }
+  .deck { transform: translateZ(-.2em); background: linear-gradient(120deg,#faf4e7,#acafb9); border: .45em solid #292a33; box-shadow: 0 1.6em #454455,0 2em #191d29,0 5em 4em #14121755; }
+  .keys { inset: 7% 6% 37%; display: grid; gap: .65em; }
+  .scene .keys div { position: static; display: flex; gap: .55em; }
+  .keys i { flex: 1; border-radius: .55em; background: #292c39; }
+  .keys div:last-child i:nth-child(6) { flex: 7; }
+  .keys div:last-child i:nth-child(n+9) { display: none; }
+  .pad { inset: 68% 32% 4%; border-radius: .9em; border: .35em solid #888792; }
+  .lid { transform-origin: top; }
+  .cover, .screen { backface-visibility: hidden; }
+  .cover { background: linear-gradient(110deg,#adb0b9,#e2e5ed 70%,#c3c7cf 70%); border: .5em solid #3c4049; color: #636875; }
+  .cover::before { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 .55em .4em #fff6, inset 0 -.5em .2em #44475a66; }
+  .cover b { position: absolute; top: 8%; left: 6%; font: bold 4em system-ui; }
+  .cover span { position: absolute; right: 4%; bottom: 8%; background: #42444b; color: white; padding: .2em .6em; font: 2em system-ui; }
+  .screen { overflow: hidden; background: #181e2c; border: 1.6em solid #222632; border-bottom-width: 2.6em; transform: translateZ(-.32em) rotateX(180deg); }
+  .screen svg { height: 100%; }
+  .editor { inset: 6% 4% 6% 49%; overflow: hidden; border-radius: 1.5em; background: #111b30; border: .35em solid #a5c5ed; padding: 3em 2em; display: grid; grid-template-rows: auto 1fr auto; color: #c2dafa; }
+  .editor strong, .editor span { font: 3em monospace; }
+  .editor .source { right: 100%; width: 27em; top: 0; bottom: 0; display: grid; text-align: left; padding: 3em 1em; border-right: .25em solid #334360; }
+  .source code { font: 2.6em/1.6 monospace; color: #96e3cd; }
+  .source em { color: #ffa479; font-style: normal; }
+  .editor strong { color: #fff7ea; }
+  .server {
+    inset: 21em 6em 11em;
+    background: repeating-linear-gradient(1deg, transparent 0 2em,#6034220a 2em 2.35em),
+      linear-gradient(120deg,#d6ab87,#996a50);
+    box-shadow: inset 0 0 0 .35em #67453333;
+  }
+  .cabinet, .front {
+    top: 100%; width: 100%; transform-origin: top; transform: rotateX(-90deg);
+  }
+  .cabinet { height: 12em; background: linear-gradient(#83563d 14%,#412b24 15%,#5b4033); }
+  .cabinet div { inset: 4em 50.5% 0 1%; background: linear-gradient(110deg,#916549,#785039); }
+  .cabinet div + div { inset-inline: 50.5% 1%; }
+  .server::after, .side {
+    position: absolute; top: 0; left: 100%; height: 100%; transform-origin: left; transform: rotateY(90deg);
+  }
+  .server::after { content: ''; width: 12em; background: #55382c; }
+  .wiring { transform: translateZ(.12em); }
+  .router, .switch {
+    top: 7em; transform: translateZ(4.5em);
+    box-shadow: 1em 5em 2em #25171544;
+  }
+  .front { height: 4.5em; }
+  .side { width: 4.5em; }
+  .router {
+    left: 65em; width: 19em; height: 14em;
+    background: linear-gradient(120deg,#fffcf4,#dbd8cf);
+    border-radius: .75em .75em 0 0;
+  }
+  .router::before, .switch::before {
+    content: ''; position: absolute; inset: 24% 16%;
+    background: repeating-linear-gradient(90deg,#44455744 0 .4em,transparent .4em 1.1em);
+  }
+  .router .side { background: #a7a59e; }
+  .router .front {
+    background: linear-gradient(#e8e6df 15%,#9d9d97 16% 23%,#d7d4cc 24%,#bbb9af);
+    border-radius: 0 0 .65em .65em;
+  }
+  .router .front::after {
+    content: ''; position: absolute; top: 47%; left: 12%; width: 5.4em; height: .9em;
+    background: repeating-linear-gradient(90deg,#19756e 0 .9em,transparent .9em 1.5em);
+  }
+  .antenna {
+    bottom: 92%; left: 1.4em; width: 2em; height: 17em;
+    transform-origin: bottom; transform: rotateX(-92deg) rotateZ(-12deg);
+    border-radius: 1em 1em .4em .4em;
+    background: linear-gradient(90deg,#afaead,#fffcf5 38%,#e5e4df 70%,#aaa9a4);
+    box-shadow: inset 0 0 0 .22em #56586766;
+  }
+  .antenna + .antenna { left: auto; right: 1.4em; transform: rotateX(-92deg) rotateZ(12deg); }
+  .antenna::after {
+    content: ''; position: absolute; inset: auto -.55em -.6em; height: 3.2em; border-radius: .7em;
+    background: linear-gradient(90deg,#87898b,#e3e3de 40%,#92928e);
+    border-bottom: .65em solid #797b7e;
+  }
+  .switch { left: 41em; width: 20em; height: 15em; background: linear-gradient(145deg,#565e70,#343845); }
+  .switch::before { background: repeating-linear-gradient(90deg,#232835 0 .5em,transparent .5em 1.2em); }
+  .switch .side { background: #181c25; }
+  .switch .front { background: #292d39; display: flex; justify-content: space-evenly; align-items: center; }
+  .switch i { width: 2.8em; height: 2.6em; background: #0d1018; border-top: .6em solid #56606d; }
+  .switch i:is(:first-child,:last-child) { border-color: #7bf9ae; background: #808998; }
+  .switch i:is(:first-child,:last-child)::after {
+    content: ''; display: block; margin: .4em auto; width: 1.4em; height: 3.75em; background: #252534;
+  }
+  .switch i:last-child::after { background: #e1d8c8; }
+  .echo {
+    bottom: 3em; right: 6em; width: 22em; height: 14em;
+    background: linear-gradient(135deg,#c7e2ee,#80b6dd);
+    border: 1.5em solid #262738; border-radius: 2em;
+    transform-origin: bottom; transform: rotateX(-68deg);
+    box-shadow: 0 .8em 0 #111523, 0 1.5em 1.5em #30201d55;
+    display: grid; place-items: center; color: #212739;
+  }
+  .echo::after { content: ''; position: absolute; top: -1em; right: .5em; width: .6em; height: .6em; background: #92959e; border-radius: 50%; }
+  .echo b { font-size: 4.5em; }
+  :global(.split:has(h1 a:last-child:is(:hover,:focus-visible))) .floor { transform: translateY(13em) rotateX(66deg) rotateZ(0deg) scale3d(.96,.96,.96); }
+  :global(.split:has(h1 a:last-child:is(:hover,:focus-visible))) .editor { left: 4%; padding-left: 30em; }
+  :global(.split:has(h1 a:last-child:is(:hover,:focus-visible))) .source { right: 51%; }
+  :global(.split:has(h1 a:first-child:is(:hover,:focus-visible))) .scene,
+  :global(.split:not(:has(h1 a:last-child:is(:hover,:focus-visible)))) input:checked + .scene {
+    --close: 0deg;
+    --turn: 42deg;
+    --size: .54;
+    --x: -6.18em;
+    --y: 22.57em;
+    --tilt: 48deg;
+    --zoom: .89;
+    --spin: 14deg;
+    --lift: -3em;
+    --depth: 0em;
+    --room: 1;
+    --hinge-delay: 0s;
+    --travel: cubic-bezier(.5,0,.25,1);
+    --room-delay: .27s;
+  }
+  .floor {
+    transform: translateY(var(--lift,11em)) rotateX(var(--tilt,57deg))
+      rotateZ(var(--spin,-10deg)) scale3d(var(--zoom,.96),var(--zoom,.96),var(--zoom,.96));
+  }
+  .laptop {
+    translate: var(--x,17em) var(--y,34em) 2em;
+    scale: var(--size,1) var(--size,1) var(--size,1);
+    /* Turn around the laptop's center, then ease back into alignment with the desk. */
+    rotate: var(--turn,0deg);
+    transform: rotateZ(calc(-1 * var(--turn,0deg)));
+  }
+  .lid { transform: translateZ(.85em) rotateX(var(--close,108deg)); }
+  /* Opacity on a preserve-3d parent would flatten the equipment during the transition. */
+  .server {
+    transform: translateZ(var(--depth,-5em)) scale3d(var(--room,0),var(--room,0),var(--room,0));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .floor { transition: transform 1.75s cubic-bezier(.4,0,.2,1); }
+    .laptop {
+      transition: translate 1.7s var(--travel,cubic-bezier(.25,0,.25,1)), scale 1.65s ease-in-out,
+        rotate 1.65s cubic-bezier(.2,0,.15,1), transform 1.75s cubic-bezier(.7,0,.4,1);
+    }
+    .server { transition: transform 1.4s cubic-bezier(.4,0,.25,1) var(--room-delay,0s); }
+    .lid { transition: transform 1.06s cubic-bezier(.45,0,.25,1) var(--hinge-delay,.52s); }
+    .editor { transition: left 1s ease, padding-left 1s ease; }
+    .source { transition: right 1s ease; }
+  }
+</style>

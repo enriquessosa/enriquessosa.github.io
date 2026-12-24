@@ -38,7 +38,13 @@ for (const route of routes) {
     if (href.startsWith('#')) {
       assert(html.includes(`id="${href.slice(1)}"`), `${route}: broken fragment ${href}`);
     } else if (href.startsWith('/')) {
-      await access(join('dist', href, href.endsWith('/') ? 'index.html' : ''));
+      const [path, fragment] = href.split('#');
+      const file = join('dist', path, path.endsWith('/') ? 'index.html' : '');
+      await access(file);
+      if (fragment) {
+        const target = await readFile(file, 'utf8');
+        assert(target.includes(`id="${fragment}"`), `${route}: broken fragment ${href}`);
+      }
     } else {
       assert(href === `https://enriquessosa.github.io${route}` || href === 'https://github.com/enriquessosa' || repositories.includes(href), `${route}: unexpected external link ${href}`);
     }

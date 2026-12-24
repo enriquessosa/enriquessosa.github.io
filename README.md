@@ -27,7 +27,10 @@ npm run preview # preview the production build locally
 - `src/data/site.ts` contains the name, GitHub profile, and homepage introduction.
 - `src/data/lab.ts` holds the homelab overview and related case studies. Keep the overview first.
 - `src/data/projects.ts` adds the workstation and Rust tools. Each project generates a detail page and a sitemap entry. The homepage features the lab overview, workstation and Rust tools.
-- `src/components/Architecture.astro` diagrams the lab. `src/components/Desktop.astro` displays the redacted `public/niri-desktop.webp`. Remove identifying details and metadata before adding a replacement screenshot. Keep private hostnames, addresses, account names and raw logs out of the site.
+- `src/components/Machine.astro` draws the homepage laptop. The hinged ThinkBook switches between a Rust workspace and the homelab on hover or keyboard focus. Tapping the laptop toggles the lab. Reduced motion disables transitions.
+- `src/components/ProjectMark.astro` maps project slugs to small SVG illustrations used in lists and page titles. Add a matching illustration when creating a project.
+- `src/components/Architecture.astro` diagrams the lab. `src/components/Desktop.astro` displays the redacted desktop image `public/niri-desktop.webp`. Remove identifying details and metadata before adding a replacement screenshot. Keep private hostnames, addresses, account names and raw logs out of the site.
+- The NixOS card uses the [Nix snowflake from Nixpkgs](https://github.com/NixOS/nixpkgs/blob/26f4107e47e3/pkgs/by-name/ca/calamares-nixos-extensions/src/branding/nixos/nix-snowflake.svg) with editor export paths removed.
 - `src/pages/projects/index.astro` groups projects and contains short archive notes. Update the expected project list in `scripts/check-build.mjs` when changing the featured set or required routes.
 - `src/pages/` contains the home, About, and Projects page structure.
 - `src/styles/global.css` contains the site's styles.

@@ -1,6 +1,7 @@
 export type Project = {
   slug: string;
   name: string;
+  shortTitle?: string;
   status: 'Ongoing' | 'Built' | 'Experiment' | 'Completed';
   description: string;
   technologies: string[];
@@ -13,6 +14,7 @@ export const lab: Project[] = [
   {
     slug: 'homelab',
     name: 'The Proxmox homelab',
+    shortTitle: 'Proxmox homelab',
     status: 'Ongoing',
     description: 'A spare ThinkBook became a server for my code, photos and home automation. It also became a place to learn what happens when things go wrong.',
     technologies: ['Proxmox VE', 'Debian', 'Docker', 'Forgejo'],
@@ -28,6 +30,7 @@ export const lab: Project[] = [
   {
     slug: 'immich',
     name: 'A personal photo cloud',
+    shortTitle: 'Immich',
     status: 'Completed',
     description: 'Moving about 5.7 GB of Google Photos data into a private Immich library with dedicated storage.',
     technologies: ['Immich', 'Docker Compose', 'PostgreSQL', 'Tailscale'],
@@ -42,6 +45,7 @@ export const lab: Project[] = [
   {
     slug: 'local-ai',
     name: 'Local AI and automation',
+    shortTitle: 'Local AI',
     status: 'Experiment',
     description: 'Running a small language model, a workflow editor and an agent on the same Debian guest.',
     technologies: ['Ollama', 'Qwen', 'n8n', 'Hermes'],
@@ -54,6 +58,7 @@ export const lab: Project[] = [
   {
     slug: 'echolocal',
     name: 'A second life for an Echo Show',
+    shortTitle: 'EchoLocal',
     status: 'Built',
     description: 'Repurposing a second-generation Echo Show 5 as a local Home Assistant device.',
     technologies: ['EchoLocal', 'ESPHome', 'Home Assistant OS'],
@@ -66,6 +71,7 @@ export const lab: Project[] = [
   {
     slug: 'reliability',
     name: 'What survives a reboot?',
+    shortTitle: 'Lab reliability',
     status: 'Ongoing',
     description: 'Testing service recovery, monitoring and the limits of a laptop that runs around the clock.',
     technologies: ['Uptime Kuma', 'LXC', 'systemd', 'SSH'],

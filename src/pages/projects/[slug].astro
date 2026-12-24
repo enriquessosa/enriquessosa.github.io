@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectMark from '../../components/ProjectMark.astro';
+import ProjectPhotos from '../../components/ProjectPhotos.astro';
 import Architecture from '../../components/Architecture.astro';
 import Desktop from '../../components/Desktop.astro';
 import ProjectList from '../../components/ProjectList.astro';
@@ -16,10 +18,13 @@ const related = (inLab ? lab : tools).filter(item => item.slug !== project.slug)
 <BaseLayout title={`${project.name} — Carlos Jimenez`} description={project.description}>
   <article>
     <div class="heading"><a href="/projects/">← All projects</a><small>{project.status}</small></div>
-    <h1>{project.name}</h1>
+    <div class="project-title">
+      <ProjectMark slug={project.slug} />
+      <h1>{project.shortTitle ?? project.name}</h1>
+    </div>
     <p class="lead">{project.description}</p>
     <p class="tech">{project.technologies.join(' · ')}</p>
-    {project.slug === 'homelab' && <Architecture />}
+    {(project.slug === 'homelab' || project.slug === 'echolocal') && <ProjectPhotos slug={project.slug} />}
     {project.slug === 'nixos' && <Desktop />}
     {project.example && (
       <figure>
@@ -27,8 +32,14 @@ const related = (inLab ? lab : tools).filter(item => item.slug !== project.slug)
         <figcaption>{project.example.title}</figcaption>
       </figure>
     )}
-    {project.sections.map(section => <section><h2>{section.heading}</h2><p>{section.text}</p></section>)}
+    {project.sections.map((section, index) => (
+      <section>
+        <h2>{section.heading}</h2>
+        <p>{section.text}</p>
+        {project.slug === 'homelab' && index === 1 && <Architecture />}
+      </section>
+    ))}
     {project.repository && <a class="button" href={project.repository} target="_blank" rel="noopener noreferrer">View {project.name} on GitHub ↗</a>}
   </article>
-  <section><h2>{inLab ? 'More from the lab' : 'More projects'}</h2><ProjectList items={related} /></section>
+  <section><h2>{inLab ? 'More from the lab' : 'Rust tools'}</h2><ProjectList items={related} /></section>
 </BaseLayout>

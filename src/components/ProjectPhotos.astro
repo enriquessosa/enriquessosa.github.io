@@ -1,0 +1,30 @@
+---
+interface Props { slug: 'homelab' | 'echolocal' }
+const { slug } = Astro.props;
+---
+{slug === 'homelab' ? (
+  <figure>
+    <a href="/homelab.webp">
+      <img class="wide" src="/homelab.webp" width="1280" height="964" alt="Closed ThinkBook beside an Ethernet switch, a white router and an Echo Show on a wooden cabinet." />
+    </a>
+    <figcaption>My Proxmox host is the laptop on the left. The switch and router sit behind the Echo Show.</figcaption>
+  </figure>
+) : (
+  <figure>
+    <div class="pair">
+      <a href="/echo-install.webp">
+        <img src="/echo-install.webp" width="813" height="1080" alt="Echo Show reporting a successful bootloader unlock before restarting into recovery." />
+      </a>
+      <a href="/echo-clock.webp">
+        <img src="/echo-clock.webp" width="813" height="1080" alt="Echo Show displaying a clock after the EchoLocal installation." />
+      </a>
+    </div>
+    <figcaption>The Echo Show just before it restarted into recovery, then running as a clock after I installed EchoLocal.</figcaption>
+  </figure>
+)}
+<style>
+  .pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(.5rem, 2vw, 1rem); }
+  a { display: block; cursor: zoom-in; }
+  img { display: block; width: 100%; height: auto; object-fit: cover; aspect-ratio: 4 / 5; }
+  .wide { aspect-ratio: 2 / 1; object-position: center 34%; }
+</style>

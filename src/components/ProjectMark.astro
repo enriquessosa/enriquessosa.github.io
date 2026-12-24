@@ -1,0 +1,78 @@
+---
+interface Props { slug: string }
+const { slug } = Astro.props;
+---
+<svg viewBox="0 0 64 64" aria-hidden="true" class="mark">
+  {slug === 'homelab' && (
+    <g>
+      <path fill="#e2d9c3" d="M7 22 20 9h28l9 13v26H7z"/>
+      {[20,37].map(y => <g>
+        <rect x="6" y={y} width="52" height="15" rx="4" fill="#383b37"/>
+        <rect x="11" y={y+5} width="22" height="5" rx="2" fill="#181b19"/>
+        <circle cx="49" cy={y+7.5} r="3" fill="#ff985e"/>
+      </g>)}
+    </g>
+  )}
+  {slug === 'nixos' && (
+    <g>
+      <path fill="#909eaa" d="M27 42h10l3 10h7v4H17v-4h7z"/>
+      <rect x="3" y="10" width="58" height="36" rx="4" fill="#343a43"/>
+      <rect x="7" y="14" width="31" height="28" rx="2" fill="#91b3da"/>
+      <rect x="40" y="14" width="17" height="28" rx="2" fill="#cbdcf0"/>
+      <path fill="#577ca5" d="m7 39 11-15 8 9 5-6 7 9v6H7z"/>
+    </g>
+  )}
+  {slug === 'pulse' && (
+    <g>
+      <rect x="4" y="10" width="56" height="44" rx="6" fill="#343934"/>
+      <circle cx="12" cy="17" r="2" fill="#ff9666"/>
+      <circle cx="19" cy="17" r="2" fill="#eee5ce"/>
+      <path d="M9 35h12l5-10 7 20 6-15 4 5h12" fill="none" stroke="#a9deb4" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+  )}
+  {slug === 'atlas' && (
+    <g>
+      <path fill="#d5b783" d="M7 18 23 9l18 8 16-8v37l-16 9-18-8-16 8z"/>
+      <path fill="#f6dfb5" d="M23 9v38l18 8V17z"/>
+      <path d="M14 39 30 28l12 8 8-14" fill="none" stroke="#9d502e" stroke-width="3"/>
+      <circle cx="30" cy="28" r="5" fill="#cb612c"/><circle cx="42" cy="36" r="4" fill="#cb612c"/>
+    </g>
+  )}
+  {slug === 'drift' && (
+    <g fill="#9380b6">
+      {[0,1,2].map(i => <path transform={`translate(0 ${-12*i})`} fill={['#74629a','#ac98d2','#d4c5e9'][i]} d="M4 45 32 31l28 14-28 14z"/>)}
+      <circle cx="32" cy="21" r="5" fill="#8063ad"/>
+    </g>
+  )}
+  {slug === 'immich' && (
+    <g>
+      <rect x="6" y="9" width="44" height="46" rx="4" fill="#d6b690" transform="rotate(-12 28 32)"/>
+      <rect x="13" y="13" width="45" height="44" rx="3" fill="#fff4db"/>
+      <path fill="#91bdc8" d="M17 17h37v30H17z"/>
+      <circle cx="43" cy="25" r="5" fill="#ffdd81"/>
+      <path fill="#4c786d" d="m17 40 12-14 11 13 7-7 7 8v7H17z"/>
+    </g>
+  )}
+  {slug === 'local-ai' && (
+    <g fill="#de926c">
+      <path d="M30 10h4v12h-4z"/><circle cx="32" cy="10" r="5"/>
+      <rect x="6" y="18" width="52" height="36" rx="12"/>
+      <rect x="12" y="24" width="40" height="24" rx="9" fill="#303437"/>
+      <path fill="#ffecc6" d="M22 31h5v10h-5zm15 0h5v10h-5z"/>
+    </g>
+  )}
+  {slug === 'echolocal' && (
+    <g>
+      <path fill="#747b7d" d="M8 11h43l10 42H3z"/>
+      <rect x="3" y="10" width="54" height="43" rx="6" fill="#303637"/>
+      <rect x="8" y="16" width="44" height="30" rx="2" fill="#88c8c4"/>
+      <path fill="#25565c" d="m17 31 13-11 13 11h-4v10h-7v-7h-4v7h-7V31z"/>
+    </g>
+  )}
+  {slug === 'reliability' && (
+    <g>
+      <circle cx="32" cy="32" r="26" fill="#89ba91"/>
+      <path fill="#204f39" d="m15 33 5-5 8 8 16-17 5 5-21 22z"/>
+    </g>
+  )}
+</svg>

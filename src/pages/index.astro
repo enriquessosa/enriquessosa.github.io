@@ -1,22 +1,41 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectList from '../components/ProjectList.astro';
+import Machine from '../components/Machine.astro';
 import Workbench from '../components/Workbench.astro';
+import ProjectList from '../components/ProjectList.astro';
 import { site } from '../data/site';
 import { tools, workstation } from '../data/projects';
 import { lab } from '../data/lab';
 ---
-<BaseLayout title={`${site.name} — Software, hardware and a home lab`} description={site.introduction}>
-  <section class="hero">
-    <div>
-      <h1>{site.name}<span>.</span></h1>
-      <p class="lead">{site.introduction}</p>
-      <a class="button" href="/projects/homelab/">Explore my homelab →</a>
-    </div>
-    <Workbench />
+<BaseLayout title={`${site.name} — Systems and code`} description={site.introduction}>
+  <section class="split">
+    <h1><a href="/projects/homelab/">systems</a><a href="/projects/#rust">&lt;code&gt;</a></h1>
+    <p>I run a home lab on a spare laptop.</p>
+    <Machine />
+    <p>I build tools for Linux and Rust.</p>
   </section>
-  <section>
-    <div class="heading"><h2>Selected projects</h2><a href="/projects/">All projects →</a></div>
-    <ProjectList items={[lab[0], workstation, ...tools]} />
+  <section class="gallery">
+    <div class="heading"><h2>Selected work</h2><a href="/projects/">All projects →</a></div>
+    <div class="covers">
+      <a href="/projects/homelab/"><div class="lab"><Workbench /></div><h3>{lab[0].name}</h3>Infrastructure</a>
+      <a href="/projects/nixos/"><div class="desktop"><img src="/nix-snowflake.svg" alt="" width="502" height="435"/></div><h3>{workstation.name}</h3>Desktop design</a>
+      <a href="/projects/echolocal/">
+        <div class="echo">
+          <svg viewBox="0 0 320 180" aria-hidden="true">
+            <ellipse cx="160" cy="152" rx="103" ry="7" fill="#86ac9f"/>
+            <path d="M80 34h158l21 118H61Z" fill="#606d70"/>
+            <rect x="64" y="24" width="192" height="125" rx="14" fill="#1c2528"/>
+            <circle cx="232" cy="31" r="2.5" fill="#788483"/>
+            <rect x="76" y="38" width="168" height="97" rx="5" fill="#214244"/>
+            <path d="M116 86 160 51 204 86v35h-88Z" fill="#8edca7"/>
+            <path d="M160 105V77m0 19-15-9m15 9 15-9" stroke="#214244" stroke-width="4" fill="none"/>
+            {[ [160,77], [145,87], [175,87] ].map(([cx,cy]) => <circle cx={cx} cy={cy} r="5" fill="#214244"/>)}
+          </svg>
+        </div>
+        <h3>EchoLocal</h3>Home automation
+      </a>
+    </div>
+    <h2 class="software">Rust tools</h2>
+    <ProjectList items={tools} />
   </section>
 </BaseLayout>
